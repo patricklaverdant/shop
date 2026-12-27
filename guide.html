@@ -427,14 +427,15 @@ section p,section dd{text-wrap:pretty}
 <header>
 <a href="https://www.patricklaverdant.com/"><img src="guide-img/logo.jpg" alt="Laverdant Photography &amp; Art"></a>
 <nav>
-<a href="https://www.patricklaverdant.com/-/portfolio/collections">COLLECTIONS</a>
+<a href="https://www.patricklaverdant.com/-/portfolio/collections">COULEURS</a>
 <a href="https://www.patricklaverdant.com/-/portfolio/noir-blanc">NOIR &amp; BLANC</a>
 <a href="https://www.patricklaverdant.com/-/portfolio/panos">PANORAMAS</a>
 <a href="https://www.patricklaverdant.com/-/portfolio/drone">AÉRIEN</a>
 <a href="https://www.patricklaverdant.com/-/portfolio/artwork">ART DIGITAL</a>
 <a href="https://www.patricklaverdant.com/about">À PROPOS</a>
 <a class="on" href="guide.html" aria-current="page">COMMANDER</a>
-<a class="pn" href="./#selection"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="M3 4h2.2l2.3 11h10.8l2-8H6.3"/><circle cx="9.5" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg>PANIER (<span id="nb">0</span>)</a>
+<a href="https://www.patricklaverdant.com/lightbox">SÉLECTION</a>
+<a class="pn" href="./#selection">PANIER<span class="pill"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.2l2.3 11h10.8l2-8H6.3"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg><span id="nb">0</span></span></a>
 </nav>
 <button class="hamb" id="hamb" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
@@ -456,6 +457,19 @@ section p,section dd{text-wrap:pretty}
 </div>
 <div style="font-size:12px;color:#6E685F!important;font-weight:400!important;max-width:900px;margin:10px auto 0;padding-top:16px;border-top:1px solid #D9D4CB;text-align:left;">© 2026 Patrick Laverdant · Tous droits réservés</div>
 </div></footer>
+<style>
+html body header{border-bottom:0!important}html body header nav,html body header nav a{font-weight:500!important}
+html body header nav .pill{display:inline-flex;align-items:center;gap:4px;height:21px;padding:0 7px;margin-left:6px;border-radius:7px;background:#B19479;color:#fff;font-size:12px;letter-spacing:0;line-height:1}
+html body header nav a:has(.pill){display:inline-flex!important;align-items:center}
+html body:has(#vConf.on) header nav a.on{color:#34312C!important}
+html body header nav a.on{color:#846341!important}
+@media(min-width:901px){html body header{height:81px;box-sizing:border-box;padding:0 64px!important;flex-wrap:nowrap!important}
+html body header img{width:152px!important;max-width:none!important;height:38px!important;object-fit:contain}
+html body header nav{display:flex;align-items:center;flex-wrap:nowrap!important;gap:0 15px!important;font-size:14.5px!important;letter-spacing:0!important;position:relative;top:-1px}
+html body header nav a{font-size:14.5px!important;letter-spacing:0!important;margin:0!important;white-space:nowrap;line-height:21px;border-bottom:1px solid transparent}html body header nav a.on{border-bottom-color:#8A6440}}
+@media(min-width:901px) and (max-width:1100px){html body header{padding:0 28px!important}html body header nav{gap:0 9px!important;font-size:13px!important}html body header nav a{font-size:13px!important;letter-spacing:0!important}}
+@media(min-width:901px) and (max-width:960px){html body header{padding:0 24px!important}html body header nav{gap:0 5px!important}}
+</style>
 <script>
 (function(){var d=document,t=[].slice.call(d.querySelectorAll('.tabs a')),p=[].slice.call(d.querySelectorAll('.pan'));d.documentElement.classList.add('js');
 function id(){var h=location.hash.slice(1);return p.some(function(x){return x.id===h})?h:null}
