@@ -432,12 +432,11 @@ html body header nav a{font-size:14.5px!important;letter-spacing:0!important;mar
 <style>
 .gb{max-width:1312px;margin:0 auto;padding:44px 24px 90px}.gb h1{font-size:30px;font-weight:200;letter-spacing:6px;text-transform:uppercase;margin:0 0 10px}
 .gb>p{font-size:15px;font-weight:300;margin:0 0 34px;max-width:760px}
-.gg{display:flex;flex-wrap:wrap;gap:14px}.gg figure{position:relative;margin:0;flex:var(--r) 1 calc(var(--r)*230px);max-width:calc(var(--r)*330px)}
+.gg{display:flex;flex-wrap:wrap;gap:14px}.gg figure{position:relative;margin:0;flex:var(--r) 1 calc(var(--r)*230px);max-width:calc(var(--r)*450px)}
 .gg img{display:block;width:100%;height:auto;cursor:pointer}
-.ac{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;opacity:0;transition:opacity .2s}
-figure:hover .ac,figure:focus-within .ac{opacity:1}@media(hover:none){.ac{opacity:1}}
-.ac a,.ac button{display:flex;align-items:center;justify-content:center;width:40px;height:40px;background:rgba(247,247,245,.82);border:0;padding:0;color:#7A5634;cursor:pointer}
-.ac a:hover,.ac button:hover{background:#F7F7F5}
+.ac{display:flex;justify-content:center;align-items:center;gap:14px;padding:12px 0 16px}
+.ac a,.ac button{display:block;width:16px;height:16px;line-height:0;border:0;padding:0;background:none;color:#846341;cursor:pointer}
+.ac a:hover,.ac button:hover{color:#65472F}
 .lg{position:fixed;inset:0;z-index:99;background:#F7F7F5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px}.lg[hidden]{display:none}
 .lg img{max-width:92vw;max-height:74vh}.lg .cb{background:#8A6440;color:#fff;font-size:12px;letter-spacing:2.2px;padding:15px 30px;text-decoration:none}.lg .cb:hover{background:#6F4F31}
 .lg button{position:absolute;top:18px;right:24px;background:none;border:0;font-size:15px;color:#45423D;cursor:pointer;padding:12px}
@@ -458,11 +457,11 @@ figure:hover .ac,figure:focus-within .ac{opacity:1}@media(hover:none){.ac{opacit
 </nav>
 <button class="hamb" id="hamb" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
-<main class="gb"><h1>Blanc</h1><p>Page d’essai, comme la galerie du site. Passez la souris sur une photo : le logo de gauche est celui de la sélection (inactif dans cet essai), le logo panier ouvre le configurateur.</p><div class="gg" id="gg"></div></main>
+<main class="gb"><h1>Blanc</h1><p>Page d’essai, comme la galerie du site. Sous chaque photo, le premier logo est celui de la sélection (inactif dans cet essai) et le logo panier ouvre le configurateur.</p><div class="gg" id="gg"></div></main>
 <div class="lg" id="lg" hidden><button id="lx">Fermer</button><img id="li" alt=""><a class="cb" id="lc">FORMATS ET PRIX</a></div>
 <script src="photos.js"></script><script>
 const G=document.getElementById("gg"),L=document.getElementById("lg"),u=k=>"./?id="+encodeURIComponent(k);
-G.innerHTML=Object.entries(PL_PHOTOS).filter(([k,p])=>p.g==="white").map(([k,p])=>`<figure style="--r:${(p.w/p.h).toFixed(3)}"><img loading="lazy" src="photos/${encodeURIComponent(k)}.jpg" width="${p.w}" height="${p.h}" alt="${p.t}" data-k="${k}"><div class="ac"><button title="Ajouter à ma sélection" aria-label="Ajouter à ma sélection"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M7.8 12.4l2.9 2.9 5.5-6.4"/></svg></button><a href="${u(k)}" title="Formats et prix" aria-label="Formats et prix"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4h3l2.6 11h10.3l2.3-8H6.4"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></a></div></figure>`).join("");
+G.innerHTML=Object.entries(PL_PHOTOS).filter(([k,p])=>p.g==="white").map(([k,p])=>`<figure style="--r:${(p.w/p.h).toFixed(3)}"><img loading="lazy" src="photos/${encodeURIComponent(k)}.jpg" width="${p.w}" height="${p.h}" alt="${p.t}" data-k="${k}"><div class="ac"><button title="Ajouter à ma sélection" aria-label="Ajouter à ma sélection"><svg width="16" height="16" fill="none" stroke="currentColor"><path d="M5 8l2 3 4-6" stroke-width="1.5"/><circle cx="8" cy="8" r="7"/></svg></button><a href="${u(k)}" title="Formats et prix" aria-label="Formats et prix"><svg width="16" height="16" fill="none" stroke="currentColor"><rect x="3" y="12" width="2" height="2" ry="1"/><rect x="10" y="12" width="2" height="2" ry="1"/><path d="M1 1h1l1 8h8l3-5H5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></figure>`).join("");
 G.onclick=e=>{const k=e.target.dataset.k;if(!k)return;document.getElementById("li").src=e.target.src;document.getElementById("lc").href=u(k);L.hidden=false};
 document.getElementById("lx").onclick=()=>L.hidden=true;addEventListener("keydown",e=>{if(e.key==="Escape")L.hidden=true});
 </script></body></html>
