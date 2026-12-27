@@ -437,6 +437,10 @@ html body header nav a{font-size:14.5px!important;letter-spacing:0!important;mar
 .ac{display:flex;justify-content:center;align-items:center;gap:14px;padding:12px 0 16px}
 .ac a,.ac button{display:block;width:16px;height:16px;line-height:0;border:0;padding:0;background:none;color:#846341;cursor:pointer}
 .ac a:hover,.ac button:hover{color:#65472F}
+.ac a,.ac button{position:relative}
+@media(hover:hover){.ac [aria-label]:hover::after,.ac [aria-label]:hover::before{content:"";position:absolute;bottom:100%;left:50%;z-index:2}
+.ac [aria-label]:hover::after{content:attr(aria-label);transform:translateX(-50%);margin-bottom:8px;width:96px;padding:8px;border-radius:10px;color:#45423D;background:#E2E2D9;font:300 12.8px/normal "Hanken Grotesk",sans-serif;text-align:center}
+.ac [aria-label]:hover::before{margin:0 0 -2px -5px;border:5px solid transparent;border-top-color:#E2E2D9}}
 .lg{position:fixed;inset:0;z-index:99;background:#F7F7F5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px}.lg[hidden]{display:none}
 .lg img{max-width:92vw;max-height:74vh}.lg .cb{background:#8A6440;color:#fff;font-size:12px;letter-spacing:2.2px;padding:15px 30px;text-decoration:none}.lg .cb:hover{background:#6F4F31}
 .lg button{position:absolute;top:18px;right:24px;background:none;border:0;font-size:15px;color:#45423D;cursor:pointer;padding:12px}
@@ -461,7 +465,7 @@ html body header nav a{font-size:14.5px!important;letter-spacing:0!important;mar
 <div class="lg" id="lg" hidden><button id="lx">Fermer</button><img id="li" alt=""><a class="cb" id="lc">FORMATS ET PRIX</a></div>
 <script src="photos.js"></script><script>
 const G=document.getElementById("gg"),L=document.getElementById("lg"),u=k=>"./?id="+encodeURIComponent(k);
-G.innerHTML=Object.entries(PL_PHOTOS).filter(([k,p])=>p.g==="white").map(([k,p])=>`<figure style="--r:${(p.w/p.h).toFixed(3)}"><img loading="lazy" src="photos/${encodeURIComponent(k)}.jpg" width="${p.w}" height="${p.h}" alt="${p.t}" data-k="${k}"><div class="ac"><button title="Ajouter à ma sélection" aria-label="Ajouter à ma sélection"><svg width="16" height="16" fill="none" stroke="currentColor"><path d="M5 8l2 3 4-6" stroke-width="1.5"/><circle cx="8" cy="8" r="7"/></svg></button><a href="${u(k)}" title="Voir les formats et les prix" aria-label="Voir les formats et les prix"><svg width="16" height="16" fill="none" stroke="currentColor"><rect x="3" y="12" width="2" height="2" ry="1"/><rect x="10" y="12" width="2" height="2" ry="1"/><path d="M1 1h1l1 8h8l3-5H5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></figure>`).join("");
+G.innerHTML=Object.entries(PL_PHOTOS).filter(([k,p])=>p.g==="white").map(([k,p])=>`<figure style="--r:${(p.w/p.h).toFixed(3)}"><img loading="lazy" src="photos/${encodeURIComponent(k)}.jpg" width="${p.w}" height="${p.h}" alt="${p.t}" data-k="${k}"><div class="ac"><button aria-label="Ajouter à ma sélection"><svg width="16" height="16" fill="none" stroke="currentColor"><path d="M5 8l2 3 4-6" stroke-width="1.5"/><circle cx="8" cy="8" r="7"/></svg></button><a href="${u(k)}" aria-label="Voir les formats et les prix"><svg width="16" height="16" fill="none" stroke="currentColor"><rect x="3" y="12" width="2" height="2" ry="1"/><rect x="10" y="12" width="2" height="2" ry="1"/><path d="M1 1h1l1 8h8l3-5H5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></figure>`).join("");
 G.onclick=e=>{const k=e.target.dataset.k;if(!k)return;document.getElementById("li").src=e.target.src;document.getElementById("lc").href=u(k);L.hidden=false};
 document.getElementById("lx").onclick=()=>L.hidden=true;addEventListener("keydown",e=>{if(e.key==="Escape")L.hidden=true});
 </script></body></html>
