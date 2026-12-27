@@ -638,6 +638,7 @@ function load(){const id=st.id,im=new Image();im.onload=()=>{if(id!==st.id)retur
 function show3d(cur,d,vw){if(!curImg&&st.sup!=="dl"){$("stage").style.display="none";$("s3d").style.display="block";return;}const box=$("s3d");$("stage").style.display="none";box.style.display="block";
  if(st.sup==="dl"){$("v3x").style.display="flex";$("v3x").textContent="Fichier numérique : pas de rendu 3D. Choisissez un support pour le voir en détail.";return;}
  $("v3x").style.display="none";
+ if(!window.PL3D)return; // photo déjà en cache : la 3D se dessine à la fin du chargement
  if(!v3){try{v3=PL3D.create($("g3d"))}catch(e){if(!window._no3d){window._no3d=1;st.view="room";setTimeout(render,0);return;}$("v3x").style.display="flex";$("v3x").textContent="La 3D n'est pas disponible sur cet appareil.";return;}}
  const key=[st.id,cur.sup,cur.fr,cur.mat,cur.bl,cur.pf,d[0],d[1],vw].join("|");if(key===v3key)return;v3key=key;
  if(vw!==window._v3vw){v3.view(vw);window._v3vw=vw;}v3.update({img:curImg,w:d[0],h:d[1],sup:cur.sup,fr:cur.fr,mat:cur.mat,bl:cur.bl,pf:cur.pf});
